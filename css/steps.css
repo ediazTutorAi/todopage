@@ -679,3 +679,32 @@ input.det-cell-input.is-bad { outline: 2px solid var(--negative, #c0392b); }
 
 /* <jsx-incline> (js/jsxgraph.js, Trigonometry Lesson 22): vehicle on a ramp. */
 .jsx-board--incline { aspect-ratio: 1.2 / 1; }
+
+/* <mcq> multiple-choice question (js/mcq.js, Trigonometry final review). */
+mcq { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 1rem 0.8rem; margin: 0.7rem 0; background: #fff; }
+mcq.is-done { border-color: #2e8b57; }
+.mcq-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; font-size: 0.95rem; }
+.mcq-badge { background: var(--accent); color: #fff; font-weight: 700; border-radius: 8px; padding: 1px 9px; }
+.mcq-topic { color: var(--muted); flex: 1; }
+.mcq-q { display: block; font-size: 1.25rem; line-height: 1.45; margin-bottom: 0.55rem; }
+.mcq-q p { margin: 0.2rem 0; }
+.mcq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.mcq-choice { display: flex; align-items: center; gap: 0.6rem; text-align: left; font: inherit; font-size: 1.15rem; padding: 0.5rem 0.7rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; min-height: 3rem; }
+.mcq-choice:hover:not(:disabled) { border-color: var(--accent); background: #eef6fc; }
+.mcq-letter { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--line); font-weight: 700; display: grid; place-items: center; font-size: 1rem; }
+.mcq-choice-body { min-width: 0; }
+.mcq-choice.is-wrong { border-color: var(--negative); background: #fbeceb; color: var(--negative); text-decoration: line-through; opacity: 0.75; cursor: default; }
+.mcq-choice.is-wrong .mcq-letter { background: var(--negative); color: #fff; }
+.mcq-choice.is-correct { border-color: #2e8b57; background: #e8f6ee; cursor: default; }
+.mcq-choice.is-correct .mcq-letter { background: #2e8b57; color: #fff; }
+.mcq-choice:disabled:not(.is-wrong):not(.is-correct) { opacity: 0.55; }
+.mcq-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin-top: 0.55rem; }
+.mcq-show { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 3px 12px; cursor: pointer; color: var(--ink); }
+.mcq-show { color: var(--accent); border-color: var(--accent); }
+.mcq-show:hover { background: #eef6fc; }
+.mcq-why { display: block; margin-top: 0.6rem; padding: 0.5rem 0.9rem; border-left: 4px solid #2e8b57; background: #f4faf6; border-radius: 0 10px 10px 0; font-size: 1.1rem; }
+.mcq-why p { margin: 0.25rem 0; }
+.final-card { border: 2px solid var(--accent); border-radius: 14px; padding: 0.5rem 1.1rem; margin: 0.6rem 0; background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.final-card p, .final-card li { margin: 0.25rem 0; }
+@media (max-width: 800px) { .mcq-choices { grid-template-columns: 1fr; } }
+.mcq-show[hidden], .mcq-why[hidden] { display: none; }

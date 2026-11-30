@@ -2,6 +2,18 @@
   {
     "course": "Trigonometry",
     "semester": "Fall 2026",
+    "date": "2026-11-30",
+    "title": "Final Exam Review",
+    "subtitle": "Review",
+    "description": "Review for the MATH 1303 final: 24 multiple-choice questions across every exam topic, then 3 free-response problems (identity, equation, triangle).",
+    "tags": [
+      "Final Exam Review"
+    ],
+    "url": "trigonometry/2026/2026-11-30-final-exam-review/index.html"
+  },
+  {
+    "course": "Trigonometry",
+    "semester": "Fall 2026",
     "date": "2026-11-11",
     "title": "Vector Operations",
     "subtitle": "Lesson 23",

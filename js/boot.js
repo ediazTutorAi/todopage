@@ -11,6 +11,7 @@ import './surface.js';
 import './gramschmidt.js';
 import './determinant.js';
 import './staged-svg.js';
+import './mcq.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // add ▶ buttons next to steps with data-ggb-id

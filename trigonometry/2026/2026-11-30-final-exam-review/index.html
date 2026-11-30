@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Final Exam Review</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+  <script defer>
+    window.addEventListener('load', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+  <!-- JSXGraph (opt-in per lesson: <jsx-graph>, <jsx-ambiguous>) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.13.3/distrib/jsxgraph.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.13.3/distrib/jsxgraphcore.min.js"></script>
+
+  <!-- CSS (split) -->
+  <link rel="stylesheet" href="/todopage/css/base.css">
+  <link rel="stylesheet" href="/todopage/css/steps.css">
+  <link rel="stylesheet" href="/todopage/css/ggb-float.css">
+
+</head>
+
+<body>
+<!-- Final exam review, 15 steps: welcome, topic map, 12 rounds of 2 multiple-choice questions (24 total, like the exam,
+     js/mcq.js), 3 free-response problems (identity, equation, SSA triangle), exam-day card.
+     Questions are modeled on the Midterm 1 to 3 versions and quizzes in ~/Desktop/trig; every answer was checked numerically. -->
+
+  <header class="site-header">
+    <h1>Final Exam Review</h1>
+    <div class="meta"></div>
+  </header>
+
+  <main class="container">
+    <section class="single-col">
+      <div class="card" id="left-card">
+        <div class="step is-visible" data-step="1">
+          <div class="step-title">Final Exam Review</div>
+          <div class="step-subtitle">Trigonometry · MATH 1303</div>
+          <div class="step-body">
+
+<div class="final-card">
+<p><b>How it works.</b> For each question, the class discusses, then the instructor clicks the choice they picked. A wrong choice turns red and the class tries again. The correct one turns green and shows the worked solution.</p>
+<p><b>Structure.</b> 24 multiple-choice questions, in the same order as the exam topics, then 3 free-response problems worked together, step by step.</p>
+</div>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-title">What the Final Covers</div>
+          <div class="step-subtitle">Coordinator's topic list</div>
+          <div class="step-body">
+
+<div class="jsx-fubini-grid"><div>
+<ul>
+<li>Coterminal angles; degrees, minutes, seconds</li>
+<li>Fundamental identities; right triangle trig ratios</li>
+<li>Angle relationships; similar and congruent triangles</li>
+<li>Identity verification; simplifying trig expressions</li>
+<li>Graph transformations: \(y = af(b(x-c))+d\) (identify equations and transformations)</li>
+<li>Arc length; linear speed</li>
+</ul></div><div>
+<ul>
+<li>Half-angle identities; inverse trig functions</li>
+<li>Law of Sines and Law of Cosines; area of any triangle</li>
+<li>Solving trig equations</li>
+<li>Vectors: components, dot product, magnitude and direction</li>
+<li>Solving a triangle</li>
+</ul>
+<div class="final-card"><p><b>Exam:</b> 24 multiple choice (84 points) + 3 free response (16 points).</p></div>
+</div></div>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-title">Round 1: Angles</div>
+          <div class="step-subtitle">Coterminal angles · degrees, minutes, seconds</div>
+          <div class="step-body">
+<mcq answer="B" topic="Coterminal angles">
+<mcq-q>Find the angle of least positive measure coterminal with \(951^\circ\).</mcq-q>
+<mcq-choice>\(221^\circ\)</mcq-choice><mcq-choice>\(231^\circ\)</mcq-choice><mcq-choice>\(591^\circ\)</mcq-choice><mcq-choice>\(311^\circ\)</mcq-choice>
+<mcq-why><p>Subtract full turns: \(951^\circ - 2(360^\circ) = 951^\circ - 720^\circ = 231^\circ\). (\(591^\circ\) only removes one turn.)</p></mcq-why>
+</mcq>
+<mcq answer="D" topic="Degrees, minutes, seconds">
+<mcq-q>Perform the calculation: \(76^\circ 22\prime - 31^\circ 48\prime\)</mcq-q>
+<mcq-choice>\(45^\circ 26\prime\)</mcq-choice><mcq-choice>\(44^\circ 74\prime\)</mcq-choice><mcq-choice>\(45^\circ 34\prime\)</mcq-choice><mcq-choice>\(44^\circ 34\prime\)</mcq-choice>
+<mcq-why><p>\(22\prime < 48\prime\), so borrow: \(76^\circ 22\prime = 75^\circ 82\prime\). Then \(75^\circ-31^\circ = 44^\circ\) and \(82\prime-48\prime = 34\prime\). (One degree is \(60\prime\), not \(100\prime\).)</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="4">
+          <div class="step-title">Round 2: Angle Relationships and Similar Triangles</div>
+          <div class="step-subtitle">Parallel lines · proportional sides</div>
+          <div class="step-body">
+<mcq answer="A" topic="Angle relationships">
+<mcq-q>Two parallel lines are cut by a transversal. A pair of <b>alternate interior</b> angles measure \((3x+10)^\circ\) and \((5x-30)^\circ\). Find the measure of each angle.</mcq-q>
+<mcq-choice>\(70^\circ\)</mcq-choice><mcq-choice>\(85^\circ\)</mcq-choice><mcq-choice>\(110^\circ\)</mcq-choice><mcq-choice>\(20^\circ\)</mcq-choice>
+<mcq-why><p>Alternate interior angles are congruent: \(3x+10 = 5x-30 \Rightarrow x = 20\). Each angle is \(3(20)+10 = 70^\circ\). (Adding them to \(180^\circ\) is the trap: that is for same-side interior angles.)</p></mcq-why>
+</mcq>
+<mcq answer="C" topic="Similar triangles">
+<mcq-q>\(\triangle ABC \sim \triangle DEF\) with \(AB\) corresponding to \(DE\) and \(BC\) to \(EF\). If \(AB = 6\), \(BC = 9\), and \(DE = 10\), find \(EF\).</mcq-q>
+<mcq-choice>\(12\)</mcq-choice><mcq-choice>\(13.5\)</mcq-choice><mcq-choice>\(15\)</mcq-choice><mcq-choice>\(7\)</mcq-choice>
+<mcq-why><p>Corresponding sides are proportional: \(\dfrac{EF}{BC} = \dfrac{DE}{AB}\), so \(EF = 9\cdot\dfrac{10}{6} = 15\).</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="5">
+          <div class="step-title">Round 3: Right Triangles and Fundamental Identities</div>
+          <div class="step-subtitle">Ratios · Pythagorean identity · quadrant signs</div>
+          <div class="step-body">
+<mcq answer="D" topic="Right triangle trig ratios">
+<mcq-q>In the right triangle shown, find \(\sin A\).<triangle type="right" angle="28.07" adjacent="15" opposite="8" hypotenuse="17" label-a="A" label-c=""></triangle></mcq-q>
+<mcq-choice>\(\dfrac{15}{17}\)</mcq-choice><mcq-choice>\(\dfrac{8}{15}\)</mcq-choice><mcq-choice>\(\dfrac{17}{8}\)</mcq-choice><mcq-choice>\(\dfrac{8}{17}\)</mcq-choice>
+<mcq-why><p>SOH: \(\sin A = \dfrac{\text{opposite}}{\text{hypotenuse}} = \dfrac{8}{17}\). (\(\dfrac{8}{15}\) is \(\tan A\).)</p></mcq-why>
+</mcq>
+<mcq answer="A" topic="Fundamental identities">
+<mcq-q>If \(\sin\theta = \dfrac{3}{5}\) and \(\theta\) is in Quadrant II, find \(\cos\theta\).</mcq-q>
+<mcq-choice>\(-\dfrac{4}{5}\)</mcq-choice><mcq-choice>\(\dfrac{4}{5}\)</mcq-choice><mcq-choice>\(-\dfrac{3}{4}\)</mcq-choice><mcq-choice>\(-\dfrac{5}{4}\)</mcq-choice>
+<mcq-why><p>\(\cos^2\theta = 1-\sin^2\theta = 1-\dfrac{9}{25} = \dfrac{16}{25}\), so \(\cos\theta = \pm\dfrac{4}{5}\). Cosine is negative in Quadrant II: \(-\dfrac{4}{5}\).</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="6">
+          <div class="step-title">Round 4: Simplifying and Exact Values</div>
+          <div class="step-subtitle">Reciprocal and quotient identities · special angles</div>
+          <div class="step-body">
+<mcq answer="B" topic="Simplifying trig expressions">
+<mcq-q>Simplify: \(\dfrac{\tan\theta}{\sec\theta}\)</mcq-q>
+<mcq-choice>\(\cos\theta\)</mcq-choice><mcq-choice>\(\sin\theta\)</mcq-choice><mcq-choice>\(\sec^2\theta\)</mcq-choice><mcq-choice>\(1\)</mcq-choice>
+<mcq-why><p>\(\dfrac{\tan\theta}{\sec\theta} = \dfrac{\sin\theta}{\cos\theta}\cdot\cos\theta = \sin\theta\).</p></mcq-why>
+</mcq>
+<mcq answer="C" topic="Exact values">
+<mcq-q>Find the exact value of \(\cot\left(-\dfrac{11\pi}{3}\right)\).</mcq-q>
+<mcq-choice>\(-\dfrac{\sqrt3}{3}\)</mcq-choice><mcq-choice>\(\sqrt3\)</mcq-choice><mcq-choice>\(\dfrac{\sqrt3}{3}\)</mcq-choice><mcq-choice>\(-\sqrt3\)</mcq-choice>
+<mcq-why><p>Add \(4\pi\): \(-\dfrac{11\pi}{3}+\dfrac{12\pi}{3} = \dfrac{\pi}{3}\) (coterminal). \(\cot\dfrac{\pi}{3} = \dfrac{\sqrt3}{3}\).</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="7">
+          <div class="step-title">Round 5: Arc Length and Linear Speed</div>
+          <div class="step-subtitle">\(s = r\theta\) · \(v = r\omega\)</div>
+          <div class="step-body">
+<mcq answer="C" topic="Arc length">
+<mcq-q>Find the exact length of the arc intercepted by \(\theta = \dfrac{2\pi}{3}\) on a circle of radius \(9\).</mcq-q>
+<mcq-choice>\(3\pi\)</mcq-choice><mcq-choice>\(12\pi\)</mcq-choice><mcq-choice>\(6\pi\)</mcq-choice><mcq-choice>\(\dfrac{27}{2\pi}\)</mcq-choice>
+<mcq-why><p>\(s = r\theta = 9\cdot\dfrac{2\pi}{3} = 6\pi\). (\(\theta\) must be in radians.)</p></mcq-why>
+</mcq>
+<mcq answer="A" topic="Linear speed">
+<mcq-q>Find the linear speed, in <b>centimeters per minute</b>, of a point on a circle of radius \(12\) cm with angular speed \(\dfrac{\pi}{6}\) radians per second.</mcq-q>
+<mcq-choice>\(120\pi\)</mcq-choice><mcq-choice>\(2\pi\)</mcq-choice><mcq-choice>\(10\pi\)</mcq-choice><mcq-choice>\(720\pi\)</mcq-choice>
+<mcq-why><p>\(v = r\omega = 12\cdot\dfrac{\pi}{6} = 2\pi\) cm/s. Multiply by \(60\) s/min: \(120\pi\) cm/min. (\(2\pi\) forgets the unit change.)</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="8">
+          <div class="step-title">Round 6: Graphs of Sine and Cosine</div>
+          <div class="step-subtitle">Identify equations · identify transformations</div>
+          <div class="step-body">
+<mcq answer="D" topic="Identify the equation of a graph">
+<mcq-q>The graph is of the form \(y = a\cos(bx)+d\). Which equation matches it?<jsx-graph fn="-3*Math.cos(2*x)+1" xmin="-4" xmax="4" ymin="-4" ymax="5"></jsx-graph></mcq-q>
+<mcq-choice>\(y = 3\cos(2x)+1\)</mcq-choice><mcq-choice>\(y = -3\sin(2x)+1\)</mcq-choice><mcq-choice>\(y = -3\cos\left(\tfrac{x}{2}\right)+1\)</mcq-choice><mcq-choice>\(y = -3\cos(2x)+1\)</mcq-choice>
+<mcq-why><p>Max \(4\), min \(-2\): midline \(d = 1\), amplitude \(3\). It starts at its <em>minimum</em> at \(x=0\), so \(a = -3\) (a reflected cosine). One cycle takes \(\pi\), so \(b = \dfrac{2\pi}{\pi} = 2\).</p></mcq-why>
+</mcq>
+<mcq answer="B" topic="Graph transformations">
+<mcq-q>Find the phase (horizontal) shift of \(y = 4\sin\left(2x-\dfrac{\pi}{2}\right)\).</mcq-q>
+<mcq-choice>\(\dfrac{\pi}{2}\) units to the right</mcq-choice><mcq-choice>\(\dfrac{\pi}{4}\) units to the right</mcq-choice><mcq-choice>\(\dfrac{\pi}{4}\) units to the left</mcq-choice><mcq-choice>\(\dfrac{\pi}{2}\) units to the left</mcq-choice>
+<mcq-why><p>Factor out \(b\): \(2x-\dfrac{\pi}{2} = 2\left(x-\dfrac{\pi}{4}\right)\). The shift is \(\dfrac{\pi}{4}\) to the right.</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="9">
+          <div class="step-title">Round 7: Double-Angle and Half-Angle Identities</div>
+          <div class="step-subtitle">Product-to-single · exact values</div>
+          <div class="step-body">
+<mcq answer="B" topic="Product and double-angle identities">
+<mcq-q>Use an identity to write \(\sin 22.5^\circ\cos 22.5^\circ\) as a single number.</mcq-q>
+<mcq-choice>\(\dfrac{\sqrt2}{2}\)</mcq-choice><mcq-choice>\(\dfrac{\sqrt2}{4}\)</mcq-choice><mcq-choice>\(\dfrac{1}{4}\)</mcq-choice><mcq-choice>\(\dfrac{\sqrt3}{4}\)</mcq-choice>
+<mcq-why><p>\(\sin2\alpha = 2\sin\alpha\cos\alpha\), so \(\sin22.5^\circ\cos22.5^\circ = \dfrac12\sin45^\circ = \dfrac12\cdot\dfrac{\sqrt2}{2} = \dfrac{\sqrt2}{4}\).</p></mcq-why>
+</mcq>
+<mcq answer="A" topic="Half-angle identities">
+<mcq-q>Find the exact value of \(\sin\dfrac{5\pi}{12}\) using a half-angle identity.</mcq-q>
+<mcq-choice>\(\dfrac12\sqrt{2+\sqrt3}\)</mcq-choice><mcq-choice>\(-\dfrac12\sqrt{2+\sqrt3}\)</mcq-choice><mcq-choice>\(\dfrac12\sqrt{2-\sqrt3}\)</mcq-choice><mcq-choice>\(-\dfrac12\sqrt{2-\sqrt3}\)</mcq-choice>
+<mcq-why><p>\(\dfrac{5\pi}{12} = \dfrac12\cdot\dfrac{5\pi}{6}\). \(\sin\dfrac{\alpha}{2} = \pm\sqrt{\dfrac{1-\cos\alpha}{2}} = \sqrt{\dfrac{1+\frac{\sqrt3}{2}}{2}} = \dfrac12\sqrt{2+\sqrt3}\). Positive sign: \(\dfrac{5\pi}{12} = 75^\circ\) is in Quadrant I.</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="10">
+          <div class="step-title">Round 8: Inverse Trigonometric Functions</div>
+          <div class="step-subtitle">Ranges · composite expressions</div>
+          <div class="step-body">
+<mcq answer="C" topic="Inverse trig functions">
+<mcq-q>Find the exact value of \(\cos^{-1}\!\left(\cos\dfrac{7\pi}{6}\right)\).</mcq-q>
+<mcq-choice>\(\dfrac{7\pi}{6}\)</mcq-choice><mcq-choice>\(\dfrac{\pi}{6}\)</mcq-choice><mcq-choice>\(\dfrac{5\pi}{6}\)</mcq-choice><mcq-choice>\(-\dfrac{\pi}{6}\)</mcq-choice>
+<mcq-why><p>\(\cos\dfrac{7\pi}{6} = -\dfrac{\sqrt3}{2}\). The range of \(\cos^{-1}\) is \([0,\pi]\), and the angle there with cosine \(-\dfrac{\sqrt3}{2}\) is \(\dfrac{5\pi}{6}\). (The answer is not \(\dfrac{7\pi}{6}\): it is outside the range.)</p></mcq-why>
+</mcq>
+<mcq answer="D" topic="Inverse trig functions">
+<mcq-q>Find the exact value: \(\cos\left(2\sin^{-1}\dfrac14\right)\)</mcq-q>
+<mcq-choice>\(\dfrac{\sqrt{15}}{4}\)</mcq-choice><mcq-choice>\(\dfrac18\)</mcq-choice><mcq-choice>\(\dfrac{15}{16}\)</mcq-choice><mcq-choice>\(\dfrac78\)</mcq-choice>
+<mcq-why><p>Let \(\alpha = \sin^{-1}\dfrac14\), so \(\sin\alpha = \dfrac14\). \(\cos2\alpha = 1-2\sin^2\alpha = 1-2\cdot\dfrac{1}{16} = \dfrac78\).</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="11">
+          <div class="step-title">Round 9: Solving Trigonometric Equations</div>
+          <div class="step-subtitle">All solutions · interval solutions</div>
+          <div class="step-body">
+<mcq answer="A" topic="Solving trig equations">
+<mcq-q>Solve \(\sqrt3\sec\theta = 2\) for all real \(\theta\).</mcq-q>
+<mcq-choice>\(\theta = \dfrac{\pi}{6}+2\pi k,\ \dfrac{11\pi}{6}+2\pi k\)</mcq-choice><mcq-choice>\(\theta = \dfrac{\pi}{6}+\pi k,\ \dfrac{11\pi}{6}+\pi k\)</mcq-choice><mcq-choice>\(\theta = \dfrac{\pi}{3}+2\pi k,\ \dfrac{5\pi}{3}+2\pi k\)</mcq-choice><mcq-choice>\(\theta = \dfrac{\pi}{3}+\pi k,\ \dfrac{5\pi}{3}+\pi k\)</mcq-choice>
+<mcq-why><p>\(\sec\theta = \dfrac{2}{\sqrt3} \Rightarrow \cos\theta = \dfrac{\sqrt3}{2}\). Quadrants I and IV: \(\theta = \dfrac{\pi}{6}, \dfrac{11\pi}{6}\). Cosine has period \(2\pi\), so add \(2\pi k\).</p></mcq-why>
+</mcq>
+<mcq answer="C" topic="Solving trig equations">
+<mcq-q>Solve \(\sin^2x+\sin x = 0\) on \([0, 2\pi)\).</mcq-q>
+<mcq-choice>\(\left\{0,\ \pi\right\}\)</mcq-choice><mcq-choice>\(\left\{0,\ \dfrac{\pi}{2},\ \pi\right\}\)</mcq-choice><mcq-choice>\(\left\{0,\ \pi,\ \dfrac{3\pi}{2}\right\}\)</mcq-choice><mcq-choice>\(\left\{0,\ \dfrac{\pi}{2},\ \dfrac{3\pi}{2}\right\}\)</mcq-choice>
+<mcq-why><p>Factor: \(\sin x(\sin x+1) = 0\). \(\sin x = 0 \Rightarrow x = 0, \pi\). \(\sin x = -1 \Rightarrow x = \dfrac{3\pi}{2}\). (Do not divide by \(\sin x\): you lose solutions.)</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="12">
+          <div class="step-title">Round 10: Law of Cosines and Area</div>
+          <div class="step-subtitle">SAS triangle · \(\tfrac12 ab\sin C\)</div>
+          <div class="step-body">
+<mcq answer="B" topic="Law of Cosines">
+<mcq-q>In \(\triangle ABC\), \(a = 9\), \(b = 14\), and \(C = 62^\circ\). Find \(c\) to the nearest tenth.</mcq-q>
+<mcq-choice>\(19.9\)</mcq-choice><mcq-choice>\(12.6\)</mcq-choice><mcq-choice>\(158.7\)</mcq-choice><mcq-choice>\(23.0\)</mcq-choice>
+<mcq-why><p>\(c^2 = a^2+b^2-2ab\cos C = 81+196-252\cos62^\circ \approx 158.7\), so \(c \approx 12.6\). (\(158.7\) is \(c^2\): take the square root.)</p></mcq-why>
+</mcq>
+<mcq answer="D" topic="Area of any triangle">
+<mcq-q>For the same triangle (\(a = 9\), \(b = 14\), \(C = 62^\circ\)), find the area to the nearest tenth.</mcq-q>
+<mcq-choice>\(63.0\)</mcq-choice><mcq-choice>\(111.3\)</mcq-choice><mcq-choice>\(29.6\)</mcq-choice><mcq-choice>\(55.6\)</mcq-choice>
+<mcq-why><p>\(\text{Area} = \dfrac12ab\sin C = \dfrac12(9)(14)\sin62^\circ = 63\sin62^\circ \approx 55.6\). (\(111.3\) forgets the \(\dfrac12\).)</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="13">
+          <div class="step-title">Round 11: Vector Components and Direction</div>
+          <div class="step-subtitle">Components · magnitude and direction angle</div>
+          <div class="step-body">
+<mcq answer="D" topic="Vector components">
+<mcq-q>Find the components of the vector with magnitude \(50\) and direction angle \(120^\circ\).</mcq-q>
+<mcq-choice>\(\langle 25,\ 25\sqrt3\rangle\)</mcq-choice><mcq-choice>\(\langle -25\sqrt3,\ 25\rangle\)</mcq-choice><mcq-choice>\(\langle 25\sqrt3,\ -25\rangle\)</mcq-choice><mcq-choice>\(\langle -25,\ 25\sqrt3\rangle\)</mcq-choice>
+<mcq-why><p>\(\langle |\mathbf v|\cos\theta,\ |\mathbf v|\sin\theta\rangle = \langle 50\cos120^\circ,\ 50\sin120^\circ\rangle = \langle -25,\ 25\sqrt3\rangle\).</p></mcq-why>
+</mcq>
+<mcq answer="B" topic="Vector direction">
+<mcq-q>Find the direction angle of \(\mathbf v = \langle -3, -5\rangle\) to the nearest hundredth of a degree.</mcq-q>
+<mcq-choice>\(59.04^\circ\)</mcq-choice><mcq-choice>\(239.04^\circ\)</mcq-choice><mcq-choice>\(120.96^\circ\)</mcq-choice><mcq-choice>\(300.96^\circ\)</mcq-choice>
+<mcq-why><p>\(\tan^{-1}\left(\dfrac{5}{3}\right) \approx 59.04^\circ\) is the reference angle. The vector is in Quadrant III, so \(\theta = 180^\circ + 59.04^\circ = 239.04^\circ\).</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="14">
+          <div class="step-title">Round 12: Dot Product</div>
+          <div class="step-subtitle">Algebraic and geometric forms</div>
+          <div class="step-body">
+<mcq answer="C" topic="Dot product">
+<mcq-q>Let \(\mathbf u = \langle 2, -1\rangle\) and \(\mathbf v = \langle 3, 4\rangle\). Find \(\mathbf u\cdot\mathbf v\).</mcq-q>
+<mcq-choice>\(10\)</mcq-choice><mcq-choice>\(\langle 6, -4\rangle\)</mcq-choice><mcq-choice>\(2\)</mcq-choice><mcq-choice>\(0\)</mcq-choice>
+<mcq-why><p>\(\mathbf u\cdot\mathbf v = (2)(3)+(-1)(4) = 6-4 = 2\). A dot product is a number, not a vector.</p></mcq-why>
+</mcq>
+<mcq answer="A" topic="Dot product and angle">
+<mcq-q>Find the angle between \(\mathbf u = \langle 2,-1\rangle\) and \(\mathbf v = \langle 3,4\rangle\) to the nearest tenth of a degree.</mcq-q>
+<mcq-choice>\(79.7^\circ\)</mcq-choice><mcq-choice>\(10.3^\circ\)</mcq-choice><mcq-choice>\(100.3^\circ\)</mcq-choice><mcq-choice>\(90^\circ\)</mcq-choice>
+<mcq-why><p>\(\cos\theta = \dfrac{\mathbf u\cdot\mathbf v}{|\mathbf u||\mathbf v|} = \dfrac{2}{\sqrt5\cdot5} \approx 0.179 \Rightarrow \theta \approx 79.7^\circ\). (Not \(90^\circ\): the dot product is not \(0\).)</p></mcq-why>
+</mcq>
+          </div>
+        </div>
+        <div class="step" data-step="15">
+          <div class="step-title">Free Response 1: Verify the Identity</div>
+          <div class="step-subtitle">Identity verification</div>
+          <div class="step-body">
+
+<p><b>Verify the identity.</b> Work one side only, and show every step.</p>
+<p style="text-align:center">\[\frac{\sin x}{1+\cos x}+\frac{1+\cos x}{\sin x}=2\csc x\]</p>
+<table>
+<tr><td>Which side do we start with?</td><td><reveal>the left side (it has two fractions, so combine them)</reveal></td></tr>
+<tr><td>Common denominator</td><td><reveal>\(\dfrac{\sin^2x+(1+\cos x)^2}{\sin x\,(1+\cos x)}\)</reveal></td></tr>
+<tr><td>Expand the numerator</td><td><reveal>\(\dfrac{\sin^2x+1+2\cos x+\cos^2x}{\sin x\,(1+\cos x)}\)</reveal></td></tr>
+<tr><td>Pythagorean identity</td><td><reveal>\(\dfrac{2+2\cos x}{\sin x\,(1+\cos x)}\)</reveal></td></tr>
+<tr><td>Factor and cancel</td><td><reveal>\(\dfrac{2(1+\cos x)}{\sin x\,(1+\cos x)}=\dfrac{2}{\sin x}\)</reveal></td></tr>
+<tr><td>Reciprocal identity</td><td><reveal>\(\dfrac{2}{\sin x}=2\csc x\) &#10003;</reveal></td></tr>
+</table>
+          </div>
+        </div>
+        <div class="step" data-step="16">
+          <div class="step-title">Free Response 2: Solve the Equation</div>
+          <div class="step-subtitle">Solving trig equations</div>
+          <div class="step-body">
+
+<p><b>Solve</b> \(2\cos^2x+3\sin x=3\) on the interval \([0, 2\pi)\). Give exact solutions.</p>
+<table>
+<tr><td>Rewrite in one function</td><td><reveal>\(2(1-\sin^2x)+3\sin x=3\)</reveal></td></tr>
+<tr><td>Set equal to zero (standard form)</td><td><reveal>\(2\sin^2x-3\sin x+1=0\)</reveal></td></tr>
+<tr><td>Factor</td><td><reveal>\((2\sin x-1)(\sin x-1)=0\)</reveal></td></tr>
+<tr><td>Solve each factor</td><td><reveal>\(\sin x=\dfrac12\) or \(\sin x=1\)</reveal></td></tr>
+<tr><td>\(\sin x=\dfrac12\)</td><td><reveal>\(x=\dfrac{\pi}{6},\ \dfrac{5\pi}{6}\)</reveal></td></tr>
+<tr><td>\(\sin x=1\)</td><td><reveal>\(x=\dfrac{\pi}{2}\)</reveal></td></tr>
+<tr><td>Solution set</td><td><reveal>\(\left\{\dfrac{\pi}{6},\ \dfrac{\pi}{2},\ \dfrac{5\pi}{6}\right\}\)</reveal></td></tr>
+</table>
+          </div>
+        </div>
+        <div class="step" data-step="17">
+          <div class="step-title">Free Response 3: Solve the Triangle</div>
+          <div class="step-subtitle">Law of Sines · the ambiguous case</div>
+          <div class="step-body">
+
+<p><b>Find all possible triangles</b> with \(C=35.5^\circ\), \(a=18.76\), \(c=16.15\). Round angles and sides to the nearest tenth.</p>
+<div class="jsx-fubini-grid"><div>
+<table>
+<tr><td>Law of Sines for \(A\)</td><td><reveal>\(\sin A=\dfrac{18.76\,\sin35.5^\circ}{16.15}\approx0.6745\)</reveal></td></tr>
+<tr><td>Two angles with that sine</td><td><reveal>\(A_1\approx42.4^\circ\) and \(A_2\approx180^\circ-42.4^\circ=137.6^\circ\)</reveal></td></tr>
+<tr><td>Does \(A_2\) fit?</td><td><reveal>\(137.6^\circ+35.5^\circ=173.1^\circ<180^\circ\), so yes: two triangles</reveal></td></tr>
+<tr><td>Triangle 1: \(B\), \(b\)</td><td><reveal>\(B_1\approx102.1^\circ\), \(b_1=\dfrac{16.15\sin102.1^\circ}{\sin35.5^\circ}\approx27.2\)</reveal></td></tr>
+<tr><td>Triangle 2: \(B\), \(b\)</td><td><reveal>\(B_2\approx6.9^\circ\), \(b_2=\dfrac{16.15\sin6.9^\circ}{\sin35.5^\circ}\approx3.4\)</reveal></td></tr>
+</table></div>
+<div><jsx-ambiguous>
+  <jsx-case name="Given: C, a, c" angle="35.5" opp="16.15" adj="18.76" adj-label="a"></jsx-case>
+</jsx-ambiguous></div></div>
+          </div>
+        </div>
+        <div class="step" data-step="18">
+          <div class="step-title">Exam Day</div>
+          <div class="step-subtitle">Good luck on Saturday</div>
+          <div class="step-body">
+
+<div class="final-card">
+<p><b>Exam day:</b> Saturday, December 5. Arrive by 8:45 am; the exam starts at 9:00 am and ends at 11:30 am.</p>
+<p><b>Bring:</b> your Student ID, a scantron, and pencils. Anyone who arrives an hour or more late is turned away without a chance to retake the exam.</p>
+</div>
+
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="reveal-controls" role="group" aria-label="Slide controls">
+          <button id="btn-prev" type="button" class="btn" title="Previous (←)">◀ Prev</button>
+          <button id="btn-next" type="button" class="btn" title="Next (Space/→)">Next ▶</button>
+          <button id="btn-exit-slide" type="button" class="btn small" title="Exit Slide Mode">Exit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING GEO GEBRA WINDOW -->
+  <div id="ggb-float" class="ggb-float" aria-hidden="true" role="dialog" aria-label="GeoGebra">
+    <div class="ggb-float-header" id="ggb-float-drag">
+      <span class="ggb-float-title">GeoGebra Applet</span>
+      <div class="ggb-actions">
+        <button id="ggb-expand" class="btn small" type="button" aria-expanded="false">↗ Expand</button>
+        <button id="ggb-close" class="btn small" type="button">× Close</button>
+      </div>
+    </div>
+    <div id="ggb-host" class="ggb-float-host">
+      <div class="ggb-placeholder muted small">Open an applet with ▶</div>
+    </div>
+  </div>
+  <div id="ggb-backdrop" class="ggb-backdrop" hidden></div>
+
+  <!-- JS entry (ES modules) -->
+  <script type="module" src="/todopage/js/boot.js"></script>
+
+</body>
+
+</html>
