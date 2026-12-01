@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Symmetric Matrices and Quadratic Forms</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+  <script defer>
+    window.addEventListener('load', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+  <!-- CSS (split) -->
+  <link rel="stylesheet" href="/todopage/css/base.css">
+  <link rel="stylesheet" href="/todopage/css/steps.css">
+  <link rel="stylesheet" href="/todopage/css/ggb-float.css">
+
+</head>
+
+<body>
+
+  <header class="site-header">
+    <h1>Symmetric Matrices and Quadratic Forms</h1>
+    <div class="meta"></div>
+  </header>
+
+  <main class="container">
+    <section class="single-col">
+      <div class="card" id="left-card">
+
+        <!-- 11 steps. Step 1 is the only explanation; the rest are exercises worked in four moves. -->
+<!-- STEPS -->
+        <div class="step is-visible" data-step="1">
+          <div class="step-title">Orthogonal diagonalization</div>
+          <div class="step-subtitle">Section 8.1: Symmetric matrices</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Question</div>
+<p>For which matrices is there an <i>orthonormal</i> eigenbasis? Equivalently, for which matrices \(A\) is there an orthogonal matrix \(S\) such that \(S^{-1}AS=S^TAS\) is diagonal?</p>
+</div>
+<div class="defbox"><div class="defbox-label">Definition: orthogonally diagonalizable</div>
+<p>\(A\) is <i>orthogonally diagonalizable</i> if there exists an orthogonal matrix \(S\) such that \(S^{-1}AS=S^TAS\) is diagonal.</p>
+</div>
+<p class="work-given">Example 1. If \(A\) is orthogonally diagonalizable, what is the relationship between \(A^T\) and \(A\)?</p>
+<div class="work-step"><div class="work-label">Start</div><reveal class="solution">\(S^{-1}AS=D\), so \(A=SDS^{-1}=SDS^T\)</reveal></div>
+<div class="work-step"><div class="work-label">Transpose</div><reveal class="solution">\(A^T=(SDS^T)^T=(S^T)^TD^TS^T\)</reveal></div>
+<div class="work-step"><div class="work-label">\(D\) is diagonal</div><reveal class="solution">\(D^T=D\), so \(A^T=SDS^T\)</reveal></div>
+<div class="work-step"><div class="work-label">Conclusion</div><reveal class="solution">\(A^T=A\): \(A\) is symmetric.</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="2">
+          <div class="step-title">The spectral theorem</div>
+          <div class="step-subtitle">Theorem 8.1.1</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Theorem 8.1.1: Spectral theorem</div>
+<p>A matrix \(A\) is orthogonally diagonalizable (i.e., there exists an orthogonal \(S\) such that \(S^{-1}AS=S^TAS\) is diagonal) if and only if \(A\) is symmetric (i.e., \(A^T=A\)).</p>
+</div>
+<p class="work-given">Which of these matrices are orthogonally diagonalizable?</p>
+<div class="work-step work-stack"><div class="work-label">(a) \(\begin{bmatrix}2&1\\1&2\end{bmatrix}\)</div><reveal class="solution">Yes: \(A^T=A\).</reveal></div>
+<div class="work-step work-stack"><div class="work-label">(b) \(\begin{bmatrix}1&2\\3&1\end{bmatrix}\)</div><reveal class="solution">No: \(A^T\ne A\).</reveal></div>
+<div class="work-step work-stack"><div class="work-label">(c) \(\begin{bmatrix}1&0&4\\0&2&5\\4&5&3\end{bmatrix}\)</div><reveal class="solution">Yes: \(A^T=A\).</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="3">
+          <div class="step-title">Finding S</div>
+          <div class="step-subtitle">Example 2</div>
+          <div class="step-body work">
+<p class="work-given">For the symmetric matrix \(A=\begin{bmatrix}4&2\\2&7\end{bmatrix}\), find an orthogonal \(S\) such that \(S^{-1}AS\) is diagonal.</p>
+<div class="work-step"><div class="work-label">Characteristic polynomial</div><reveal class="solution">\(\det(A-\lambda I)=\lambda^2-11\lambda+24=(\lambda-3)(\lambda-8)\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvalues</div><reveal class="solution">\(\lambda=3\) and \(\lambda=8\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvector for \(3\)</div><reveal class="solution">\(A-3I=\begin{bmatrix}1&2\\2&4\end{bmatrix}\): \(\begin{bmatrix}2\\-1\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvector for \(8\)</div><reveal class="solution">\(A-8I=\begin{bmatrix}-4&2\\2&-1\end{bmatrix}\): \(\begin{bmatrix}1\\2\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Perpendicular?</div><reveal class="solution">\(\begin{bmatrix}2\\-1\end{bmatrix}\cdot\begin{bmatrix}1\\2\end{bmatrix}=0\). The eigenspaces \(E_3\) and \(E_8\) are perpendicular.</reveal></div>
+<div class="work-step"><div class="work-label">Divide by the lengths</div><reveal class="solution">Both have length \(\sqrt5\): \(\vec v_1=\dfrac1{\sqrt5}\begin{bmatrix}2\\-1\end{bmatrix},\ \vec v_2=\dfrac1{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">\(S\) and \(S^{-1}AS\)</div><reveal class="solution">\(S=\dfrac1{\sqrt5}\begin{bmatrix}2&1\\-1&2\end{bmatrix}\), \(S^{-1}AS=\begin{bmatrix}3&0\\0&8\end{bmatrix}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="4">
+          <div class="step-title">Eigenspaces are perpendicular</div>
+          <div class="step-subtitle">Theorem 8.1.2 and Example 3</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Theorem 8.1.2</div>
+<p>Consider a symmetric matrix \(A\). If \(\vec v_1\) and \(\vec v_2\) are eigenvectors of \(A\) with <i>distinct</i> eigenvalues \(\lambda_1\) and \(\lambda_2\), then \(\vec v_1\cdot\vec v_2=0\); that is, \(\vec v_2\) is orthogonal to \(\vec v_1\).</p>
+</div>
+<p class="work-given">Example 3. For the symmetric matrix \(A=\begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix}\), find an orthogonal \(S\) such that \(S^{-1}AS\) is diagonal.</p>
+<div class="work-step"><div class="work-label">Eigenvalues</div><reveal class="solution">\(0\) and \(3\)</reveal></div>
+<div class="work-step"><div class="work-label">\(E_0\)</div><reveal class="solution">\(x+y+z=0\): \(E_0=\operatorname{span}\left(\begin{bmatrix}-1\\1\\0\end{bmatrix},\begin{bmatrix}-1\\0\\1\end{bmatrix}\right)\)</reveal></div>
+<div class="work-step"><div class="work-label">\(E_3\)</div><reveal class="solution">\(E_3=\operatorname{span}\begin{bmatrix}1\\1\\1\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Check Theorem 8.1.2</div><reveal class="solution">\(\begin{bmatrix}1\\1\\1\end{bmatrix}\cdot\begin{bmatrix}-1\\1\\0\end{bmatrix}=0\) and \(\begin{bmatrix}1\\1\\1\end{bmatrix}\cdot\begin{bmatrix}-1\\0\\1\end{bmatrix}=0\): \(E_3\perp E_0\)</reveal></div>
+<div class="work-step"><div class="work-label">Gram-Schmidt in \(E_0\): first</div><reveal class="solution">\(\vec v_1=\dfrac1{\sqrt2}\begin{bmatrix}-1\\1\\0\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Gram-Schmidt in \(E_0\): second</div><reveal class="solution">\(\begin{bmatrix}-1\\0\\1\end{bmatrix}-\Big(\tfrac1{\sqrt2}\Big)\vec v_1=\begin{bmatrix}-1/2\\-1/2\\1\end{bmatrix}\), so \(\vec v_2=\dfrac1{\sqrt6}\begin{bmatrix}-1\\-1\\2\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Unit vector in \(E_3\)</div><reveal class="solution">\(\vec v_3=\dfrac1{\sqrt3}\begin{bmatrix}1\\1\\1\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">\(S\) and \(S^{-1}AS\)</div><reveal class="solution">\(S=\begin{bmatrix}-1/\sqrt2&-1/\sqrt6&1/\sqrt3\\1/\sqrt2&-1/\sqrt6&1/\sqrt3\\0&2/\sqrt6&1/\sqrt3\end{bmatrix}\), \(S^{-1}AS=\begin{bmatrix}0&0&0\\0&0&0\\0&0&3\end{bmatrix}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="5">
+          <div class="step-title">The method</div>
+          <div class="step-subtitle">Theorem 8.1.4 and Exercise 7</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Theorem 8.1.4: Orthogonal diagonalization of a symmetric matrix \(A\)</div>
+<p><b>a.</b> Find the eigenvalues of \(A\), and find a basis of each eigenspace.</p>
+<p><b>b.</b> Using the Gram-Schmidt process, find an orthonormal basis of each eigenspace.</p>
+<p><b>c.</b> Form an orthonormal eigenbasis \(\vec v_1,\vec v_2,\dots,\vec v_n\) for \(A\) by concatenating the orthonormal bases you found in part b, and let \(S=\begin{bmatrix}\vec v_1&\vec v_2&\cdots&\vec v_n\end{bmatrix}\). \(S\) is orthogonal (by Theorem 8.1.2), and \(S^{-1}AS\) will be diagonal.</p>
+</div>
+<p class="work-given">Exercise 7. \(A=\begin{bmatrix}3&2\\2&3\end{bmatrix}\). Find an orthogonal matrix \(S\) and a diagonal matrix \(D\) such that \(S^{-1}AS=D\).</p>
+<div class="work-step"><div class="work-label">Eigenvalues</div><reveal class="solution">\(\lambda^2-6\lambda+5=(\lambda-1)(\lambda-5)\): \(\lambda=1,\ 5\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvectors</div><reveal class="solution">\(E_1=\operatorname{span}\begin{bmatrix}1\\-1\end{bmatrix},\quad E_5=\operatorname{span}\begin{bmatrix}1\\1\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Normalize</div><reveal class="solution">\(\vec v_1=\dfrac1{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix},\ \vec v_2=\dfrac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">\(S\) and \(D\)</div><reveal class="solution">\(S=\dfrac1{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix},\quad D=\begin{bmatrix}1&0\\0&5\end{bmatrix}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="6">
+          <div class="step-title">Practice</div>
+          <div class="step-subtitle">Exercise 8</div>
+          <div class="step-body work">
+<p class="work-given">Exercise 8. \(A=\begin{bmatrix}3&3\\3&-5\end{bmatrix}\). Find an orthogonal matrix \(S\) and a diagonal matrix \(D\) such that \(S^{-1}AS=D\).</p>
+<div class="work-step"><div class="work-label">Eigenvalues</div><reveal class="solution">\(\lambda^2+2\lambda-24=(\lambda-4)(\lambda+6)\): \(\lambda=4,\ -6\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvector for \(4\)</div><reveal class="solution">\(A-4I=\begin{bmatrix}-1&3\\3&-9\end{bmatrix}\): \(\begin{bmatrix}3\\1\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvector for \(-6\)</div><reveal class="solution">\(A+6I=\begin{bmatrix}9&3\\3&1\end{bmatrix}\): \(\begin{bmatrix}1\\-3\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Perpendicular?</div><reveal class="solution">\(3\cdot1+1\cdot(-3)=0\). Yes, as Theorem 8.1.2 says.</reveal></div>
+<div class="work-step"><div class="work-label">Normalize</div><reveal class="solution">Both have length \(\sqrt{10}\).</reveal></div>
+<div class="work-step"><div class="work-label">\(S\) and \(D\)</div><reveal class="solution">\(S=\dfrac1{\sqrt{10}}\begin{bmatrix}3&1\\1&-3\end{bmatrix},\quad D=\begin{bmatrix}4&0\\0&-6\end{bmatrix}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="7">
+          <div class="step-title">Quadratic forms</div>
+          <div class="step-subtitle">Section 8.2: Definition 8.2.1 and Example 1</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Definition 8.2.1: Quadratic forms</div>
+<p>A function \(q(x_1,x_2,\dots,x_n)\) from \(\mathbb R^n\) to \(\mathbb R\) is called a <i>quadratic form</i> if it is a linear combination of functions of the form \(x_ix_j\) (where \(i\) and \(j\) may be equal). A quadratic form can be written as $$q(\vec x)=\vec x\cdot A\vec x=\vec x^TA\vec x,$$ for a unique symmetric \(n\times n\) matrix \(A\), called the matrix of \(q\).</p>
+</div>
+<p class="work-given">Example 1. \(q(x_1,x_2)=8x_1^2-4x_1x_2+5x_2^2\). Write \(q\) as \(\vec x\cdot A\vec x\).</p>
+<div class="work-step"><div class="work-label">Split the mixed term</div><reveal class="solution">\(-4x_1x_2\) equally: \(-2x_1x_2\) and \(-2x_2x_1\)</reveal></div>
+<div class="work-step"><div class="work-label">As a dot product</div><reveal class="solution">\(q=\begin{bmatrix}x_1\\x_2\end{bmatrix}\cdot\begin{bmatrix}8x_1-2x_2\\-2x_1+5x_2\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">The matrix</div><reveal class="solution">\(A=\begin{bmatrix}8&-2\\-2&5\end{bmatrix}\), and \(q(\vec x)=\vec x^TA\vec x\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="8">
+          <div class="step-title">Finding the matrix of q</div>
+          <div class="step-subtitle">Example 2 and Exercises 1 to 3</div>
+          <div class="step-body work">
+<p class="work-given">Example 2. \(q(x_1,x_2,x_3)=9x_1^2+7x_2^2+3x_3^2-2x_1x_2+4x_1x_3-6x_2x_3\). Find the matrix of \(q\).</p>
+<div class="work-step"><div class="work-label">Diagonal entries</div><reveal class="solution">\(a_{ii}=\) coefficient of \(x_i^2\): \(9,\ 7,\ 3\)</reveal></div>
+<div class="work-step"><div class="work-label">Off-diagonal entries</div><reveal class="solution">\(a_{ij}=a_{ji}=\tfrac12\)(coefficient of \(x_ix_j\)): \(a_{12}=-1,\ a_{13}=2,\ a_{23}=-3\)</reveal></div>
+<div class="work-step"><div class="work-label">The matrix</div><reveal class="solution">\(A=\begin{bmatrix}9&-1&2\\-1&7&-3\\2&-3&3\end{bmatrix}\)</reveal></div>
+<p class="work-given">Find the matrix of each quadratic form.</p>
+<div class="work-step work-stack"><div class="work-label">Exercise 1. \(q=6x_1^2-7x_1x_2+8x_2^2\)</div><reveal class="solution">\(A=\begin{bmatrix}6&-7/2\\-7/2&8\end{bmatrix}\)</reveal></div>
+<div class="work-step work-stack"><div class="work-label">Exercise 2. \(q=x_1x_2\)</div><reveal class="solution">\(A=\begin{bmatrix}0&1/2\\1/2&0\end{bmatrix}\)</reveal></div>
+<div class="work-step work-stack"><div class="work-label">Exercise 3. \(q=3x_1^2+4x_2^2+5x_3^2+6x_1x_3+7x_2x_3\)</div><reveal class="solution">\(A=\begin{bmatrix}3&0&3\\0&4&7/2\\3&7/2&5\end{bmatrix}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="9">
+          <div class="step-title">Diagonalizing a quadratic form</div>
+          <div class="step-subtitle">Theorem 8.2.2 and Example 1 again</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Theorem 8.2.2: Diagonalizing a quadratic form</div>
+<p>Consider a quadratic form \(q(\vec x)=\vec x\cdot A\vec x\), where \(A\) is a symmetric \(n\times n\) matrix. Let \(\mathfrak B\) be an orthonormal eigenbasis for \(A\), with associated eigenvalues \(\lambda_1,\dots,\lambda_n\). Then $$q(\vec x)=\lambda_1c_1^2+\lambda_2c_2^2+\cdots+\lambda_nc_n^2,$$ where the \(c_i\) are the coordinates of \(\vec x\) with respect to \(\mathfrak B\).</p>
+</div>
+<p class="work-given">Example 1 (continued). \(q=8x_1^2-4x_1x_2+5x_2^2\), \(A=\begin{bmatrix}8&-2\\-2&5\end{bmatrix}\). Is \(q(0,0)=0\) the global maximum, the global minimum, or neither?</p>
+<div class="work-step"><div class="work-label">Eigenvalues of \(A\)</div><reveal class="solution">\(\lambda^2-13\lambda+36=(\lambda-4)(\lambda-9)\): \(\lambda_1=9,\ \lambda_2=4\)</reveal></div>
+<div class="work-step"><div class="work-label">Orthonormal eigenbasis</div><reveal class="solution">\(\vec v_1=\dfrac1{\sqrt5}\begin{bmatrix}2\\-1\end{bmatrix},\ \vec v_2=\dfrac1{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Write \(\vec x\) in this basis</div><reveal class="solution">\(\vec x=c_1\vec v_1+c_2\vec v_2\)</reveal></div>
+<div class="work-step"><div class="work-label">Theorem 8.2.2</div><reveal class="solution">\(q(\vec x)=9c_1^2+4c_2^2\)</reveal></div>
+<div class="work-step"><div class="work-label">Conclusion</div><reveal class="solution">\(q(\vec x)>0\) for every nonzero \(\vec x\), so \(q(0,0)=0\) is the global minimum.</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="10">
+          <div class="step-title">Definiteness</div>
+          <div class="step-subtitle">Definition 8.2.3 and Theorem 8.2.4</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Definition 8.2.3: Definiteness of a quadratic form</div>
+<p>Consider a quadratic form \(q(\vec x)=\vec x\cdot A\vec x\), where \(A\) is a symmetric \(n\times n\) matrix.</p>
+<p>We say that \(A\) is <i>positive definite</i> if \(q(\vec x)\) is positive for all nonzero \(\vec x\) in \(\mathbb R^n\), and we call \(A\) <i>positive semidefinite</i> if \(q(\vec x)\ge0\) for all \(\vec x\) in \(\mathbb R^n\). Negative definite and negative semidefinite symmetric matrices are defined analogously.</p>
+<p>Finally, we call \(A\) <i>indefinite</i> if \(q\) takes positive as well as negative values.</p>
+</div>
+<div class="defbox"><div class="defbox-label">Theorem 8.2.4: Eigenvalues and definiteness</div>
+<p>A symmetric matrix \(A\) is positive definite if (and only if) all of its eigenvalues are positive. The matrix \(A\) is positive semidefinite if (and only if) all of its eigenvalues are positive or zero.</p>
+</div>
+<p class="work-given">Classify the quadratic form.</p>
+<div class="work-step work-stack"><div class="work-label">\(q=-x_1^2-2x_2^2\)</div><reveal class="solution">\(A=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}\), eigenvalues \(-1,-2\): negative definite.</reveal></div>
+<div class="work-step work-stack"><div class="work-label">\(q=x_1^2+2x_1x_2+x_2^2\)</div><reveal class="solution">\(A=\begin{bmatrix}1&1\\1&1\end{bmatrix}\), eigenvalues \(0,2\): positive semidefinite (\(q=(x_1+x_2)^2\)).</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="11">
+          <div class="step-title">Practice: definiteness</div>
+          <div class="step-subtitle">Exercises 4 to 6</div>
+          <div class="step-body work">
+<p class="work-given">Exercise 4. \(q=6x_1^2+4x_1x_2+3x_2^2\)</p>
+<div class="work-step"><div class="work-label">Matrix</div><reveal class="solution">\(A=\begin{bmatrix}6&2\\2&3\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvalues</div><reveal class="solution">\(\lambda^2-9\lambda+14=(\lambda-2)(\lambda-7)\): \(2,\ 7\)</reveal></div>
+<div class="work-step"><div class="work-label">Verdict</div><reveal class="solution">Both positive: positive definite.</reveal></div>
+<p class="work-given">Exercise 5. \(q=x_1^2+4x_1x_2+x_2^2\)</p>
+<div class="work-step"><div class="work-label">Matrix</div><reveal class="solution">\(A=\begin{bmatrix}1&2\\2&1\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvalues</div><reveal class="solution">\(\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)\): \(3,\ -1\)</reveal></div>
+<div class="work-step"><div class="work-label">Verdict</div><reveal class="solution">One positive, one negative: indefinite.</reveal></div>
+<p class="work-given">Exercise 6. \(q=2x_1^2+6x_1x_2+4x_2^2\)</p>
+<div class="work-step"><div class="work-label">Matrix</div><reveal class="solution">\(A=\begin{bmatrix}2&3\\3&4\end{bmatrix}\)</reveal></div>
+<div class="work-step"><div class="work-label">Eigenvalues</div><reveal class="solution">\(\lambda^2-6\lambda-1=0\): \(3\pm\sqrt{10}\), about \(6.16\) and \(-0.16\)</reveal></div>
+<div class="work-step"><div class="work-label">Verdict</div><reveal class="solution">One positive, one negative: indefinite. (Also \(\det A=-1<0\).)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="12">
+          <div class="step-title">A shortcut for positive definite</div>
+          <div class="step-subtitle">Theorem 8.2.5</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Theorem 8.2.5: Principal submatrices and definiteness</div>
+<p>Consider a symmetric \(n\times n\) matrix \(A\). For \(m=1,\dots,n\), let \(A^{(m)}\) be the \(m\times m\) matrix obtained by omitting all rows and columns of \(A\) past the \(m\)th. These matrices \(A^{(m)}\) are called the <i>principal submatrices</i> of \(A\).</p><p>The matrix \(A\) is positive definite if (and only if) \(\det(A^{(m)})>0\) for all \(m=1,\dots,n\).</p>
+</div>
+<p class="work-given">Is \(A=\begin{bmatrix}9&-1&2\\-1&7&-3\\2&-3&3\end{bmatrix}\) (Example 2) positive definite?</p>
+<div class="work-step"><div class="work-label">\(\det A^{(1)}\)</div><reveal class="solution">\(\det[9]=9>0\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\det A^{(2)}\)</div><reveal class="solution">\(\det\begin{bmatrix}9&-1\\-1&7\end{bmatrix}=62>0\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\det A^{(3)}\)</div><reveal class="solution">\(\det A=89>0\)</reveal></div>
+<div class="work-step"><div class="work-label">Conclusion</div><reveal class="solution">All three are positive: \(A\) is positive definite.</reveal></div>
+<p class="work-given">Check Exercise 4 this way: \(A=\begin{bmatrix}6&2\\2&3\end{bmatrix}\).</p>
+<div class="work-step"><div class="work-label">\(\det A^{(1)},\ \det A^{(2)}\)</div><reveal class="solution">\(6>0\) and \(18-4=14>0\): positive definite, matching the eigenvalues \(2,7\).</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="13">
+          <div class="step-title">Summary</div>
+          <div class="step-subtitle">Sections 8.1 and 8.2</div>
+          <div class="step-body work">
+<div class="work-step work-stack"><div class="work-label">Which matrices have an orthonormal eigenbasis?</div><reveal class="solution">Exactly the symmetric ones (\(A^T=A\)), by the spectral theorem.</reveal></div>
+<div class="work-step work-stack"><div class="work-label">Eigenvectors of a symmetric matrix with distinct eigenvalues</div><reveal class="solution">They are orthogonal (Theorem 8.1.2).</reveal></div>
+<div class="work-step work-stack"><div class="work-label">How to find \(S\)</div><reveal class="solution">Eigenvalues, a basis of each eigenspace, Gram-Schmidt, normalize, and put the vectors in the columns of \(S\).</reveal></div>
+<div class="work-step work-stack"><div class="work-label">Quadratic form</div><reveal class="solution">\(q(\vec x)=\vec x^TA\vec x\) with \(A\) symmetric: diagonal entries are the coefficients of \(x_i^2\), off-diagonal entries are half the coefficients of \(x_ix_j\).</reveal></div>
+<div class="work-step work-stack"><div class="work-label">In an orthonormal eigenbasis</div><reveal class="solution">\(q=\lambda_1c_1^2+\cdots+\lambda_nc_n^2\).</reveal></div>
+<div class="work-step work-stack"><div class="work-label">Definiteness</div><reveal class="solution">All eigenvalues positive: positive definite. Both signs: indefinite.</reveal></div>
+<p class="muted small">Source: Otto Bretscher, <i>Linear Algebra with Applications</i>, Sections 8.1 and 8.2 (definitions, theorems and Examples 1 to 3 of 8.1 and 1, 2 of 8.2 in the book's wording; Exercises 8.1 no. 7, 8 and 8.2 no. 1 to 6).</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="reveal-controls" role="group" aria-label="Slide controls">
+          <button id="btn-prev" type="button" class="btn" title="Previous (←)">◀ Prev</button>
+          <button id="btn-next" type="button" class="btn" title="Next (Space/→)">Next ▶</button>
+          <button id="btn-exit-slide" type="button" class="btn small" title="Exit Slide Mode">Exit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING GEO GEBRA WINDOW -->
+  <div id="ggb-float" class="ggb-float" aria-hidden="true" role="dialog" aria-label="GeoGebra">
+    <div class="ggb-float-header" id="ggb-float-drag">
+      <span class="ggb-float-title">GeoGebra Applet</span>
+      <div class="ggb-actions">
+        <button id="ggb-expand" class="btn small" type="button" aria-expanded="false">↗ Expand</button>
+        <button id="ggb-close" class="btn small" type="button">× Close</button>
+      </div>
+    </div>
+    <div id="ggb-host" class="ggb-float-host">
+      <div class="ggb-placeholder muted small">Open an applet with ▶</div>
+    </div>
+  </div>
+  <div id="ggb-backdrop" class="ggb-backdrop" hidden></div>
+
+  <!-- JS entry (ES modules) -->
+  <script type="module" src="/todopage/js/boot.js"></script>
+
+</body>
+
+</html>

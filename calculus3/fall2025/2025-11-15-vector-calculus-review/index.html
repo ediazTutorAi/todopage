@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Vector Calculus Review</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+  <script defer>
+    window.addEventListener('load', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+
+  <!-- CSS (split) -->
+  <link rel="stylesheet" href="/todopage/css/base.css">
+  <link rel="stylesheet" href="/todopage/css/steps.css">
+  <link rel="stylesheet" href="/todopage/css/ggb-float.css">
+
+</head>
+
+<body>
+
+  <header class="site-header">
+    <h1>Vector Calculus Review</h1>
+    <div class="meta"></div>
+  </header>
+
+  <main class="container">
+    <section class="single-col">
+      <div class="card" id="left-card">
+
+        <!-- 11 steps. Step 1 is the only explanation; the rest are exercises worked in four moves. -->
+<!-- STEPS -->
+        <div class="step is-visible" data-step="1">
+          <div class="step-title">Line integrals of scalar functions</div>
+          <div class="step-subtitle">Review 1 (a)</div>
+          <div class="step-body work">
+<p class="work-given">Evaluate \(\displaystyle\int_C(x^2+y^2+z^2)\,ds\), where \(C:\ \vec r(t)=\langle\cos t,\sin t,t\rangle\), \(0\le t\le2\pi\).</p>
+<div class="work-step"><div class="work-label">Derivative</div><reveal class="solution">\(\vec r^{\,\prime}(t)=\langle-\sin t,\ \cos t,\ 1\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Speed</div><reveal class="solution">\(\|\vec r^{\,\prime}(t)\|=\sqrt{\sin^2t+\cos^2t+1}=\sqrt2\)</reveal></div>
+<div class="work-step"><div class="work-label">Arc length element</div><reveal class="solution">\(ds=\sqrt2\,dt\)</reveal></div>
+<div class="work-step"><div class="work-label">Integrand on \(C\)</div><reveal class="solution">\(x^2+y^2+z^2=\cos^2t+\sin^2t+t^2=1+t^2\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\int_0^{2\pi}(1+t^2)\sqrt2\,dt\)</reveal></div>
+<div class="work-step"><div class="work-label">Antiderivative</div><reveal class="solution">\(\displaystyle=\sqrt2\Big[t+\tfrac{t^3}{3}\Big]_0^{2\pi}\)</reveal></div>
+<div class="work-step"><div class="work-label">Limits</div><reveal class="solution">\(\displaystyle=\sqrt2\Big(2\pi+\tfrac{8\pi^3}{3}\Big)\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle=\dfrac{2\sqrt2\,\pi\,(3+4\pi^2)}{3}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="2">
+          <div class="step-title">Line integrals of scalar functions</div>
+          <div class="step-subtitle">Review 1 (b)</div>
+          <div class="step-body work">
+<p class="work-given">A wire lies along \(y=x^2\), \(0\le x\le1\), with density \(\rho(x,y)=x\). Find its mass \(\displaystyle\int_C\rho\,ds\).</p>
+<div class="work-step"><div class="work-label">Parameterize</div><reveal class="solution">\(\vec r(x)=\langle x,\ x^2\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Derivative</div><reveal class="solution">\(\vec r^{\,\prime}(x)=\langle1,\ 2x\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Arc length element</div><reveal class="solution">\(ds=\sqrt{1+4x^2}\,dx\)</reveal></div>
+<div class="work-step"><div class="work-label">Mass integral</div><reveal class="solution">\(\displaystyle m=\int_0^1x\sqrt{1+4x^2}\,dx\)</reveal></div>
+<div class="work-step"><div class="work-label">Substitution</div><reveal class="solution">\(u=1+4x^2,\quad du=8x\,dx\)</reveal></div>
+<div class="work-step"><div class="work-label">New limits</div><reveal class="solution">\(x=0\Rightarrow u=1,\qquad x=1\Rightarrow u=5\)</reveal></div>
+<div class="work-step"><div class="work-label">New integral</div><reveal class="solution">\(\displaystyle m=\tfrac18\int_1^5\sqrt u\,du\)</reveal></div>
+<div class="work-step"><div class="work-label">Antiderivative</div><reveal class="solution">\(\displaystyle=\tfrac18\cdot\tfrac23\Big[u^{3/2}\Big]_1^5=\tfrac1{12}\Big[u^{3/2}\Big]_1^5\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle m=\dfrac{5\sqrt5-1}{12}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="3">
+          <div class="step-title">Green’s theorem: circulation form</div>
+          <div class="step-subtitle">Review 2 (a)</div>
+          <div class="step-body work">
+<p class="work-given">\(\displaystyle\oint_C y^2\,dx+3xy\,dy\), \(C\) the boundary of the upper half disk \(x^2+y^2\le4,\ y\ge0\), counterclockwise.</p>
+<div class="work-step"><div class="work-label">Identify \(P,Q\)</div><reveal class="solution">\(P=y^2,\qquad Q=3xy\)</reveal></div>
+<div class="work-step"><div class="work-label">\(Q_x\)</div><reveal class="solution">\(Q_x=3y\)</reveal></div>
+<div class="work-step"><div class="work-label">\(P_y\)</div><reveal class="solution">\(P_y=2y\)</reveal></div>
+<div class="work-step"><div class="work-label">Green’s theorem</div><reveal class="solution">\(\displaystyle\oint_CP\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA=\iint_Dy\,dA\)</reveal></div>
+<div class="work-step"><div class="work-label">Polar region</div><reveal class="solution">\(0\le r\le2,\quad0\le\theta\le\pi\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\int_0^\pi\!\!\int_0^2(r\sin\theta)\,r\,dr\,d\theta\)</reveal></div>
+<div class="work-step"><div class="work-label">Inner integral</div><reveal class="solution">\(\displaystyle\int_0^2r^2\,dr=\tfrac83\)</reveal></div>
+<div class="work-step"><div class="work-label">Outer integral</div><reveal class="solution">\(\displaystyle\tfrac83\int_0^\pi\sin\theta\,d\theta=\tfrac83\cdot2\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\dfrac{16}{3}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="4">
+          <div class="step-title">Green’s theorem: circulation form</div>
+          <div class="step-subtitle">Review 2 (b)</div>
+          <div class="step-body work">
+<p class="work-given">\(\displaystyle\oint_C xy\,dx+x^2\,dy\), \(C\) the triangle with vertices \((0,0)\), \((2,0)\), \((0,2)\), counterclockwise.</p>
+<div class="work-step"><div class="work-label">Identify \(P,Q\)</div><reveal class="solution">\(P=xy,\qquad Q=x^2\)</reveal></div>
+<div class="work-step"><div class="work-label">\(Q_x-P_y\)</div><reveal class="solution">\(Q_x-P_y=2x-x=x\)</reveal></div>
+<div class="work-step"><div class="work-label">Region \(D\)</div><reveal class="solution">\(0\le x\le2,\quad0\le y\le2-x\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\int_0^2\!\!\int_0^{2-x}x\,dy\,dx\)</reveal></div>
+<div class="work-step"><div class="work-label">Inner integral</div><reveal class="solution">\(\displaystyle\int_0^{2-x}x\,dy=x(2-x)\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle\int_0^2(2x-x^2)\,dx=\Big[x^2-\tfrac{x^3}{3}\Big]_0^2=\dfrac43\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="5">
+          <div class="step-title">Green’s theorem: circulation form</div>
+          <div class="step-subtitle">Review 2 (c)</div>
+          <div class="step-body work">
+<p class="work-given">Use Green’s theorem to find the area inside the ellipse \(x=3\cos t,\ y=2\sin t\), \(0\le t\le2\pi\).</p>
+<div class="work-step"><div class="work-label">Area formula</div><reveal class="solution">\(\displaystyle A=\tfrac12\oint_C(x\,dy-y\,dx)\)</reveal></div>
+<div class="work-step"><div class="work-label">Differentials</div><reveal class="solution">\(dx=-3\sin t\,dt,\qquad dy=2\cos t\,dt\)</reveal></div>
+<div class="work-step"><div class="work-label">\(x\,dy-y\,dx\)</div><reveal class="solution">\(6\cos^2t\,dt+6\sin^2t\,dt=6\,dt\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle A=\tfrac12\int_0^{2\pi}6\,dt=6\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="6">
+          <div class="step-title">Green’s theorem: flux form</div>
+          <div class="step-subtitle">Review 3 (a)</div>
+          <div class="step-body work">
+<p class="work-given">Outward flux \(\displaystyle\oint_C\vec F\cdot\vec n\,ds\) of \(\vec F=\langle x^3,y^3\rangle\) across the circle \(x^2+y^2=4\).</p>
+<div class="work-step"><div class="work-label">Flux form</div><reveal class="solution">\(\displaystyle\oint_C\vec F\cdot\vec n\,ds=\iint_D(P_x+Q_y)\,dA\)</reveal></div>
+<div class="work-step"><div class="work-label">Divergence</div><reveal class="solution">\(P_x+Q_y=3x^2+3y^2=3r^2\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\int_0^{2\pi}\!\!\int_0^23r^2\cdot r\,dr\,d\theta\)</reveal></div>
+<div class="work-step"><div class="work-label">Inner integral</div><reveal class="solution">\(\displaystyle\int_0^23r^3\,dr=12\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(12\cdot2\pi=24\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="7">
+          <div class="step-title">Green’s theorem: flux form</div>
+          <div class="step-subtitle">Review 3 (b)</div>
+          <div class="step-body work">
+<p class="work-given">\(\vec F=\langle x^2y,\ xy^2\rangle\). Outward flux across the boundary of the unit square \([0,1]\times[0,1]\).</p>
+<div class="work-step"><div class="work-label">Divergence</div><reveal class="solution">\(P_x+Q_y=2xy+2xy=4xy\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\int_0^1\!\!\int_0^14xy\,dx\,dy\)</reveal></div>
+<div class="work-step"><div class="work-label">Inner integral</div><reveal class="solution">\(\displaystyle\int_0^14xy\,dx=2y\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle\int_0^12y\,dy=1\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="8">
+          <div class="step-title">Green’s theorem: flux form</div>
+          <div class="step-subtitle">Review 3 (c)</div>
+          <div class="step-body work">
+<p class="work-given">Same \(\vec F=\langle x^2y,\ xy^2\rangle\), same square. Now the counterclockwise circulation \(\displaystyle\oint_C\vec F\cdot d\vec r\).</p>
+<div class="work-step"><div class="work-label">Circulation form</div><reveal class="solution">\(\displaystyle\iint_D(Q_x-P_y)\,dA\)</reveal></div>
+<div class="work-step"><div class="work-label">\(Q_x-P_y\)</div><reveal class="solution">\(y^2-x^2\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\int_0^1\!\!\int_0^1(y^2-x^2)\,dx\,dy\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\tfrac13-\tfrac13=0\) (the square is symmetric in \(x\) and \(y\))</reveal></div>
+<div class="work-step"><div class="work-label">Which form is which?</div><reveal class="solution">Flux uses \(P_x+Q_y\). Circulation uses \(Q_x-P_y\).</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="9">
+          <div class="step-title">Surface area and scalar surface integrals</div>
+          <div class="step-subtitle">Review 4 (a)</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Surface area (parameterized surface)</div>
+<p>For \(\vec r(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle\) on \(D\): \(\vec t_u=\dfrac{\partial\vec r}{\partial u}\), \(\vec t_v=\dfrac{\partial\vec r}{\partial v}\), and
+$$A(S)=\iint_D\|\vec t_u\times\vec t_v\|\,dA.$$</p>
+</div>
+<p class="work-given">Area of the cone \(z=\sqrt{x^2+y^2}\), \(0\le z\le2\), with \(\vec r(r,\theta)=\langle r\cos\theta,\ r\sin\theta,\ r\rangle\), \(0\le r\le2\), \(0\le\theta\le2\pi\).</p>
+<div class="work-step"><div class="work-label">\(\vec t_r\)</div><reveal class="solution">\(\vec t_r=\langle\cos\theta,\ \sin\theta,\ 1\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\vec t_\theta\)</div><reveal class="solution">\(\vec t_\theta=\langle-r\sin\theta,\ r\cos\theta,\ 0\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Cross product</div><reveal class="solution">\(\vec t_r\times\vec t_\theta=\langle-r\cos\theta,\ -r\sin\theta,\ r\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Its length</div><reveal class="solution">\(\|\vec t_r\times\vec t_\theta\|=r\sqrt2\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle A=\int_0^{2\pi}\!\!\int_0^2\sqrt2\,r\,dr\,d\theta=4\sqrt2\,\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="10">
+          <div class="step-title">Surface area and scalar surface integrals</div>
+          <div class="step-subtitle">Review 4 (b)</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Scalar surface integral</div>
+<p>For a parameterized surface: \(\displaystyle\iint_Sf\,dS=\iint_Df(\vec r(u,v))\,\|\vec t_u\times\vec t_v\|\,dA\).</p>
+<p>For a graph \(z=g(x,y)\) over \(D\): \(\displaystyle dS=\sqrt{1+g_x^2+g_y^2}\,dA\), so \(\displaystyle\iint_Sf\,dS=\iint_Df(x,y,g)\sqrt{1+g_x^2+g_y^2}\,dA\).</p>
+</div>
+<p class="work-given">\(\displaystyle\iint_Sz\,dS\), \(S\) the upper unit hemisphere \(z=\sqrt{1-x^2-y^2}\).</p>
+<div class="work-step"><div class="work-label">Partials</div><reveal class="solution">\(z_x=-\dfrac xz,\qquad z_y=-\dfrac yz\)</reveal></div>
+<div class="work-step"><div class="work-label">\(1+z_x^2+z_y^2\)</div><reveal class="solution">\(\dfrac{z^2+x^2+y^2}{z^2}=\dfrac1{z^2}\)</reveal></div>
+<div class="work-step"><div class="work-label">Surface element</div><reveal class="solution">\(dS=\dfrac1z\,dA\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\iint_{x^2+y^2\le1}z\cdot\dfrac1z\,dA\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle\iint_{x^2+y^2\le1}1\,dA=\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="11">
+          <div class="step-title">Flux through a surface</div>
+          <div class="step-subtitle">Review 5 (a)</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Flux integral</div>
+<p>\(\displaystyle\iint_S\vec F\cdot d\vec S=\iint_S\vec F\cdot\vec N\,dS=\iint_D\vec F(\vec r(u,v))\cdot(\vec t_u\times\vec t_v)\,dA\).</p>
+<p>For an upward graph \(z=g(x,y)\): \(\vec t_x\times\vec t_y=\langle-g_x,\,-g_y,\,1\rangle\), so \(\displaystyle\iint_S\vec F\cdot d\vec S=\iint_D\vec F\cdot\langle-g_x,-g_y,1\rangle\,dA\).</p>
+</div>
+<p class="work-given">\(\displaystyle\iint_S\vec F\cdot d\vec S\), \(\vec F=\langle x,y,3\rangle\), \(S\) the part of \(z=4-x^2-y^2\) with \(z\ge0\), oriented upward.</p>
+<div class="work-step"><div class="work-label">Normal (upward)</div><reveal class="solution">\(\vec t_x\times\vec t_y=\langle-z_x,\ -z_y,\ 1\rangle=\langle2x,\ 2y,\ 1\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\vec F\cdot(\vec t_x\times\vec t_y)\)</div><reveal class="solution">\(2x^2+2y^2+3\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up (polar)</div><reveal class="solution">\(\displaystyle\int_0^{2\pi}\!\!\int_0^2(2r^2+3)\,r\,dr\,d\theta\)</reveal></div>
+<div class="work-step"><div class="work-label">Inner integral</div><reveal class="solution">\(\displaystyle\Big[\tfrac{r^4}{2}+\tfrac{3r^2}{2}\Big]_0^2=8+6=14\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(14\cdot2\pi=28\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="12">
+          <div class="step-title">Flux through a surface</div>
+          <div class="step-subtitle">Review 5 (b)</div>
+          <div class="step-body work">
+<div class="defbox"><div class="defbox-label">Flux through a surface with a known unit normal</div>
+<p>\(\displaystyle\iint_S\vec F\cdot d\vec S=\iint_S(\vec F\cdot\vec n)\,dS\), with \(\vec n\) the unit normal of the chosen orientation.</p>
+<p>Outward normal: \(\vec n=\dfrac{\vec t_u\times\vec t_v}{\|\vec t_u\times\vec t_v\|}\), after checking that it points away from the solid (otherwise swap \(u\) and \(v\)). For a level surface \(g(x,y,z)=c\): \(\vec n=\dfrac{\nabla g}{\|\nabla g\|}\) (outward when \(\nabla g\) points away from the solid).</p>
+<p>If \(\vec F\cdot\vec n\) is constant \(=c\): \(\displaystyle\iint_Sc\,dS=c\cdot\text{area}(S)\). Cylinder of radius \(R\) and height \(h\) (side): area \(=2\pi Rh\).</p>
+</div>
+<p class="work-given">Flux of \(\vec F=\langle x,y,z^2\rangle\) through the side of the cylinder \(x^2+y^2=1\), \(0\le z\le3\), oriented outward.</p>
+<div class="work-step"><div class="work-label">Parameterize</div><reveal class="solution">\(\vec r(\theta,z)=\langle\cos\theta,\ \sin\theta,\ z\rangle\), \(0\le\theta\le2\pi\), \(0\le z\le3\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\vec t_\theta\)</div><reveal class="solution">\(\vec t_\theta=\langle-\sin\theta,\ \cos\theta,\ 0\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\vec t_z\)</div><reveal class="solution">\(\vec t_z=\langle0,\ 0,\ 1\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Cross product</div><reveal class="solution">\(\vec t_\theta\times\vec t_z=\langle\cos\theta,\ \sin\theta,\ 0\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Outward or inward?</div><reveal class="solution">At \(\vec r\), the point is \(\langle\cos\theta,\sin\theta,z\rangle\). The vector \(\langle\cos\theta,\sin\theta,0\rangle\) points away from the \(z\)-axis: outward. (If it pointed in, swap the order of the cross product.)</reveal></div>
+<div class="work-step"><div class="work-label">Unit normal</div><reveal class="solution">\(\|\vec t_\theta\times\vec t_z\|=1\), so \(\vec n=\langle\cos\theta,\ \sin\theta,\ 0\rangle=\langle x,\ y,\ 0\rangle\) on \(S\)</reveal></div>
+<div class="work-step"><div class="work-label">Check (gradient)</div><reveal class="solution">\(S\) is the level surface \(g=x^2+y^2=1\): \(\nabla g=\langle2x,2y,0\rangle\) points away from the axis, \(\|\nabla g\|=2\), so \(\vec n=\nabla g/\|\nabla g\|=\langle x,y,0\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\vec F\cdot\vec n\)</div><reveal class="solution">\(\langle x,y,z^2\rangle\cdot\langle x,y,0\rangle=x^2+y^2=1\)</reveal></div>
+<div class="work-step"><div class="work-label">Flux</div><reveal class="solution">\(\displaystyle\iint_S1\,dS=\text{area of }S\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(2\pi(1)(3)=6\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="13">
+          <div class="step-title">Stokes’ theorem: line integral to surface integral</div>
+          <div class="step-subtitle">Review 6</div>
+          <div class="step-body work">
+<p class="work-given">\(\displaystyle\oint_C\vec F\cdot d\vec r\), \(\vec F=\langle-y^2,\ x,\ z^2\rangle\), \(C\) the curve where the plane \(y+z=2\) meets the cylinder \(x^2+y^2=1\), counterclockwise seen from above.</p>
+<div class="work-step"><div class="work-label">Choose \(S\)</div><reveal class="solution">The plane \(z=2-y\) over \(D:\ x^2+y^2\le1\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\operatorname{curl}\vec F\)</div><reveal class="solution">\(\langle0-0,\ 0-0,\ 1-(-2y)\rangle=\langle0,\ 0,\ 1+2y\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Normal (upward)</div><reveal class="solution">\(\langle-z_x,\ -z_y,\ 1\rangle=\langle0,\ 1,\ 1\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Integrand</div><reveal class="solution">\(\operatorname{curl}\vec F\cdot\vec N=1+2y\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle\iint_D(1+2y)\,dA=\pi+0=\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="14">
+          <div class="step-title">Stokes’ theorem: surface integral to line integral</div>
+          <div class="step-subtitle">Review 7 (a)</div>
+          <div class="step-body work">
+<p class="work-given">\(\displaystyle\iint_S\operatorname{curl}\vec F\cdot d\vec S\), \(\vec F=\langle y,z,x\rangle\), \(S\) the upper unit hemisphere, oriented outward.</p>
+<div class="work-step"><div class="work-label">\(\operatorname{curl}\vec F\)</div><reveal class="solution">\(\langle0-1,\ 0-1,\ 0-1\rangle=\langle-1,-1,-1\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Boundary</div><reveal class="solution">The unit circle in the plane \(z=0\)</reveal></div>
+<div class="work-step"><div class="work-label">Easier surface</div><reveal class="solution">The unit disk \(S'\), with \(\vec N=\mathbf k\)</reveal></div>
+<div class="work-step"><div class="work-label">Integrand</div><reveal class="solution">\(\operatorname{curl}\vec F\cdot\mathbf k=-1\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle\iint_{S'}(-1)\,dA=-\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="15">
+          <div class="step-title">Stokes’ theorem: surface integral to line integral</div>
+          <div class="step-subtitle">Review 7 (b)</div>
+          <div class="step-body work">
+<p class="work-given">\(\displaystyle\oint_C\vec F\cdot d\vec r\), \(\vec F=\langle y,z,x\rangle\), \(C\) the triangle \((1,0,0)\), \((0,1,0)\), \((0,0,1)\), counterclockwise seen from above.</p>
+<div class="work-step"><div class="work-label">Surface</div><reveal class="solution">\(z=1-x-y\) over \(D:\ 0\le x\le1,\ 0\le y\le1-x\)</reveal></div>
+<div class="work-step"><div class="work-label">Normal (upward)</div><reveal class="solution">\(\langle1,\ 1,\ 1\rangle\)</reveal></div>
+<div class="work-step"><div class="work-label">Integrand</div><reveal class="solution">\(\langle-1,-1,-1\rangle\cdot\langle1,1,1\rangle=-3\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\iint_D(-3)\,dA\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(-3\cdot\text{area}(D)=-3\cdot\tfrac12=-\dfrac32\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="16">
+          <div class="step-title">The divergence theorem</div>
+          <div class="step-subtitle">Review 8 (a)</div>
+          <div class="step-body work">
+<p class="work-given">\(\displaystyle\iint_S\vec F\cdot d\vec S\), \(\vec F=\langle x^3,y^3,z^3\rangle\), \(S\) the unit sphere, oriented outward.</p>
+<div class="work-step"><div class="work-label">Closed surface</div><reveal class="solution">\(\displaystyle\iint_S\vec F\cdot d\vec S=\iiint_E\operatorname{div}\vec F\,dV\)</reveal></div>
+<div class="work-step"><div class="work-label">Divergence</div><reveal class="solution">\(3x^2+3y^2+3z^2=3\rho^2\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up (spherical)</div><reveal class="solution">\(\displaystyle\int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^13\rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\)</reveal></div>
+<div class="work-step"><div class="work-label">\(\rho\)-integral</div><reveal class="solution">\(\displaystyle\int_0^13\rho^4\,d\rho=\tfrac35\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\tfrac35\cdot2\cdot2\pi=\dfrac{12\pi}{5}\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="17">
+          <div class="step-title">The divergence theorem</div>
+          <div class="step-subtitle">Review 8 (b)</div>
+          <div class="step-body work">
+<p class="work-given">\(\vec F=\langle xy,\ yz,\ zx\rangle\). Outward flux through the surface of the unit cube \([0,1]^3\).</p>
+<div class="work-step"><div class="work-label">Divergence</div><reveal class="solution">\(y+z+x\)</reveal></div>
+<div class="work-step"><div class="work-label">Set up</div><reveal class="solution">\(\displaystyle\int_0^1\!\!\int_0^1\!\!\int_0^1(x+y+z)\,dx\,dy\,dz\)</reveal></div>
+<div class="work-step"><div class="work-label">Each term</div><reveal class="solution">\(\displaystyle\iiint x\,dV=\tfrac12\), and the same for \(y\) and \(z\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\dfrac32\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="18">
+          <div class="step-title">The divergence theorem</div>
+          <div class="step-subtitle">Review 8 (c)</div>
+          <div class="step-body work">
+<p class="work-given">\(\vec F=\langle x,y,z\rangle\). Outward flux through the sphere of radius \(2\), without computing \(\vec F\cdot\vec n\).</p>
+<div class="work-step"><div class="work-label">Divergence</div><reveal class="solution">\(1+1+1=3\)</reveal></div>
+<div class="work-step"><div class="work-label">Volume of the ball</div><reveal class="solution">\(\tfrac43\pi\cdot2^3=\dfrac{32\pi}{3}\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(3\cdot\dfrac{32\pi}{3}=32\pi\)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="19">
+          <div class="step-title">Divergence theorem on an open surface</div>
+          <div class="step-subtitle">Review 9: check against Review 5 (a)</div>
+          <div class="step-body work">
+<p class="work-given">Recompute the flux of \(\vec F=\langle x,y,3\rangle\) up through the paraboloid \(S_1:\ z=4-x^2-y^2\), \(z\ge0\), with the divergence theorem.</p>
+<div class="work-step"><div class="work-label">Close the surface</div><reveal class="solution">Add \(S_2\): the disk \(x^2+y^2\le4\) in \(z=0\), with \(\vec N=-\mathbf k\)</reveal></div>
+<div class="work-step"><div class="work-label">Divergence</div><reveal class="solution">\(\operatorname{div}\vec F=1+1+0=2\)</reveal></div>
+<div class="work-step"><div class="work-label">Volume of \(E\)</div><reveal class="solution">\(\displaystyle\int_0^{2\pi}\!\!\int_0^2(4-r^2)\,r\,dr\,d\theta=8\pi\)</reveal></div>
+<div class="work-step"><div class="work-label">Closed surface</div><reveal class="solution">\(\displaystyle\iint_{S_1\cup S_2}=2\cdot8\pi=16\pi\)</reveal></div>
+<div class="work-step"><div class="work-label">Bottom \(S_2\)</div><reveal class="solution">\(\vec F\cdot(-\mathbf k)=-3\), so \(-3\cdot4\pi=-12\pi\)</reveal></div>
+<div class="work-step"><div class="work-label">Answer</div><reveal class="solution">\(\displaystyle\iint_{S_1}=16\pi-(-12\pi)=28\pi\), matching Review 5 (a)</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="20">
+          <div class="step-title">Which tool?</div>
+          <div class="step-subtitle">Review 10: rapid fire, part 1</div>
+          <div class="step-body work">
+<div class="work-step work-stack"><div class="work-label">(a) \(\displaystyle\oint_C\nabla(x^2yz)\cdot d\vec r\), \(C\) any closed curve.</div><reveal class="solution">\(0\): the field is conservative.</reveal></div>
+<div class="work-step work-stack"><div class="work-label">(b) \(\displaystyle\iint_S\operatorname{curl}\vec F\cdot d\vec S\), \(S\) the whole surface of a cube.</div><reveal class="solution">\(0\): a closed surface has no boundary curve.</reveal></div>
+<div class="work-step work-stack"><div class="work-label">(c) \(\displaystyle\oint_C-y\,dx+x\,dy\), \(C\) the circle of radius \(3\), counterclockwise.</div><reveal class="solution">Green: \(Q_x-P_y=2\), so \(2\cdot9\pi=18\pi\).</reveal></div>
+
+          </div>
+        </div>
+
+        <div class="step is-visible" data-step="21">
+          <div class="step-title">Which tool?</div>
+          <div class="step-subtitle">Review 10: rapid fire, part 2</div>
+          <div class="step-body work">
+<div class="work-step work-stack"><div class="work-label">(d) \(\displaystyle\int_C\vec F\cdot d\vec r\), \(\vec F=\langle2xy,\ x^2\rangle\), from \((0,0)\) to \((2,3)\) along any path.</div><reveal class="solution">\(\vec F=\nabla(x^2y)\), so \(f(2,3)-f(0,0)=12\).</reveal></div>
+<div class="work-step work-stack"><div class="work-label">(e) \(\displaystyle\int_C(x+y)\,ds\), \(C\) the segment from \((0,0)\) to \((3,4)\).</div><reveal class="solution">\(\vec r=\langle3t,4t\rangle\), \(ds=5\,dt\), \(x+y=7t\): \(\displaystyle\int_0^135t\,dt=\tfrac{35}{2}\)</reveal></div>
+<div class="work-step work-stack"><div class="work-label">(f) Which theorem turns a flux integral of a curl into a line integral? A flux integral into a triple integral? A line integral into a double integral?</div><reveal class="solution">Stokes; the divergence theorem; Green.</reveal></div>
+<p class="muted small">Problems are original, in the style of the Calculus III final exams and of OpenStax, <i>Calculus Volume 3</i>, Sections 6.2 to 6.8 (Strang, Herman), CC BY-NC-SA 4.0. Access for free at openstax.org/books/calculus-volume-3.</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="reveal-controls" role="group" aria-label="Slide controls">
+          <button id="btn-prev" type="button" class="btn" title="Previous (←)">◀ Prev</button>
+          <button id="btn-next" type="button" class="btn" title="Next (Space/→)">Next ▶</button>
+          <button id="btn-exit-slide" type="button" class="btn small" title="Exit Slide Mode">Exit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING GEO GEBRA WINDOW -->
+  <div id="ggb-float" class="ggb-float" aria-hidden="true" role="dialog" aria-label="GeoGebra">
+    <div class="ggb-float-header" id="ggb-float-drag">
+      <span class="ggb-float-title">GeoGebra Applet</span>
+      <div class="ggb-actions">
+        <button id="ggb-expand" class="btn small" type="button" aria-expanded="false">↗ Expand</button>
+        <button id="ggb-close" class="btn small" type="button">× Close</button>
+      </div>
+    </div>
+    <div id="ggb-host" class="ggb-float-host">
+      <div class="ggb-placeholder muted small">Open an applet with ▶</div>
+    </div>
+  </div>
+  <div id="ggb-backdrop" class="ggb-backdrop" hidden></div>
+
+  <!-- JS entry (ES modules) -->
+  <script type="module" src="/todopage/js/boot.js"></script>
+
+</body>
+
+</html>

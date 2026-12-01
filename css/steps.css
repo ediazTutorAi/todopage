@@ -708,3 +708,28 @@ mcq.is-done { border-color: #2e8b57; }
 .final-card p, .final-card li { margin: 0.25rem 0; }
 @media (max-width: 800px) { .mcq-choices { grid-template-columns: 1fr; } }
 .mcq-show[hidden], .mcq-why[hidden] { display: none; }
+
+/* Worked-solution layout (calculus3 review lessons): problem as plain text, then one small label + click-to-reveal card per single step */
+.step-body .work-given {
+  margin: 0.25rem 0 1rem;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+.step-body .work-step {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.45rem 0;
+}
+.step-body .work-label {
+  color: var(--muted, #6b7280);
+  font-size: 0.95em;
+  line-height: 1.3;
+}
+.step-body .work-step reveal.solution { font-size: 1.15em; margin: 0; }
+.step-body .work-stack { grid-template-columns: 1fr; gap: 0.3rem; margin: 0.9rem 0; }
+.step-body .work-stack .work-label { color: inherit; font-size: 1.05em; }
+@media (max-width: 700px) {
+  .step-body .work-step { grid-template-columns: 1fr; gap: 0.25rem; }
+}

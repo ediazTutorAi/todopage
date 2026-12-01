@@ -434,6 +434,23 @@
   {
     "course": "Calculus III",
     "semester": "Spring 2026",
+    "date": "2026-04-01",
+    "title": "Vector Calculus Review",
+    "subtitle": "",
+    "description": "A 40 to 45 minute review with step-by-step revealed solutions: scalar line integrals, Green's theorem (circulation and flux forms), surface area and scalar surface integrals, flux, Stokes' theorem, and the divergence theorem.",
+    "tags": [
+      "review",
+      "line integrals",
+      "green's theorem",
+      "surface integrals",
+      "stokes theorem",
+      "divergence theorem"
+    ],
+    "url": "calculus3/fall2025/2025-11-15-vector-calculus-review/index.html"
+  },
+  {
+    "course": "Calculus III",
+    "semester": "Spring 2026",
     "date": "2026-03-23",
     "title": "Line Integrals",
     "subtitle": "",
@@ -745,6 +762,22 @@
       "trace and determinant"
     ],
     "url": "linear-algebra/fall2025/2025-11-19-complex-eigenvalues/index.html"
+  },
+  {
+    "course": "Linear Algebra",
+    "semester": "Spring 2026",
+    "date": "2026-04-20",
+    "title": "Symmetric Matrices and Quadratic Forms",
+    "subtitle": "",
+    "description": "Symmetric matrices and quadratic forms (Bretscher 8.1 and 8.2, a 40 minute class, simple version): orthogonal diagonalization and the spectral theorem, eigenspaces of a symmetric matrix are perpendicular, the matrix of a quadratic form, diagonalizing a form, and definiteness by eigenvalues, with step-by-step revealed examples.",
+    "tags": [
+      "symmetric matrices",
+      "spectral theorem",
+      "orthogonal diagonalization",
+      "quadratic forms",
+      "definiteness"
+    ],
+    "url": "linear-algebra/fall2025/2025-11-26-symmetric-matrices-and-quadratic-forms/index.html"
   },
   {
     "course": "Linear Algebra",
